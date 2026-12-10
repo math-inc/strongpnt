@@ -27,8 +27,26 @@ jobs:
         with:
           fetch-depth: 0 # Fetch all history for all branches and tags
 
-      - name: Build the project
+      - name: Install Lean and restore dependencies
         uses: leanprover/lean-action@f807b338d95de7813c5c50d018f1c23c9b93b4ec # v1.2.0
+        with:
+          auto-config: false
+          build: false
+          test: false
+          lint: false
+          use-mathlib-cache: false
+          use-github-cache: false
+
+      - name: Prepare dependencies and fetch Mathlib cache
+        run: |
+          python3 scripts/prepare-dependencies.py
+          python3 tests/check-upstream.py
+          lake exe cache get
+
+      - name: Build the project and check theorem axioms
+        run: |
+          lake --wfail build
+          lake env lean tests/CheckAxioms.lean
 
       - name: Cache API docs
         uses: actions/cache@v4

@@ -1,4 +1,9 @@
-import PrimeNumberTheoremAnd.ZetaBounds
+/-
+Adapted and modified for StrongPNT from the PrimeNumberTheoremAnd Medium PNT
+development. Upstream material is licensed under Apache-2.0.
+See THIRD_PARTY_NOTICES.md and LICENSES/Apache-2.0.txt for attribution and terms.
+-/
+import StrongPNT.Upstream.ZetaBounds
 import PrimeNumberTheoremAnd.ZetaConj
 import Mathlib.Algebra.Group.Support
 import Mathlib.Analysis.SpecialFunctions.Log.Monotone

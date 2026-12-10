@@ -1,3 +1,8 @@
+/-
+Adapted and modified for StrongPNT using PrimeNumberTheoremAnd's analysis
+infrastructure. Upstream material is licensed under Apache-2.0.
+See THIRD_PARTY_NOTICES.md and LICENSES/Apache-2.0.txt for attribution and terms.
+-/
 import StrongPNT.PNT4_ZeroFreeRegion
 import Mathlib.Analysis.Calculus.ContDiff.Defs
 import Mathlib.Analysis.Asymptotics.Defs
@@ -8,7 +13,7 @@ import Mathlib.Analysis.Calculus.Deriv.Basic
 import Mathlib.NumberTheory.LSeries.RiemannZeta
 import Mathlib.Algebra.Group.Basic
 import PrimeNumberTheoremAnd.ResidueCalcOnRectangles
-import PrimeNumberTheoremAnd.MellinCalculus
+import StrongPNT.Upstream.MellinCalculus
 import Mathlib.MeasureTheory.Function.Floor
 import Mathlib.Analysis.Complex.CauchyIntegral
 import Mathlib.NumberTheory.Harmonic.Bounds
@@ -18,7 +23,7 @@ import Mathlib.Tactic.Bound
 import Mathlib.NumberTheory.LSeries.PrimesInAP
 import Mathlib.Tactic.FunProp.Differentiable
 import PrimeNumberTheoremAnd.Fourier
-import PrimeNumberTheoremAnd.ZetaBounds
+import StrongPNT.Upstream.ZetaBounds
 
 set_option lang.lemmaCmd true
 open Complex Topology Filter Interval Set Asymptotics
