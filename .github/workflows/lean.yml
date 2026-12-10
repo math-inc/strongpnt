@@ -1,0 +1,31 @@
+name: Check Lean
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@f807b338d95de7813c5c50d018f1c23c9b93b4ec # v1.2.0
+        with:
+          auto-config: false
+          build: false
+          test: false
+          lint: false
+          use-mathlib-cache: false
+          use-github-cache: false
+      - name: Prepare dependencies
+        run: |
+          python3 scripts/prepare-dependencies.py
+          python3 tests/check-upstream.py
+          lake exe cache get
+      - name: Build and check theorem axioms
+        run: |
+          lake --wfail build
+          lake env lean tests/CheckAxioms.lean
