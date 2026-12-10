@@ -1,4 +1,9 @@
-import PrimeNumberTheoremAnd.ZetaBounds
+/-
+Adapted and modified for StrongPNT using PrimeNumberTheoremAnd's zeta estimates.
+Upstream material is licensed under Apache-2.0.
+See THIRD_PARTY_NOTICES.md and LICENSES/Apache-2.0.txt for attribution and terms.
+-/
+import StrongPNT.Upstream.ZetaBounds
 import StrongPNT.PNT3_RiemannZeta
 open Complex Topology Filter Interval Set Asymptotics
 
